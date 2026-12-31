@@ -14,16 +14,22 @@
   game was blocked, exit 1, source size mismatch 16,777,216 against
   required 33,554,432.
 
+- Live mGBA play, 2026-12-30 night EST, after Git-FED said both: patched
+  output from his exact Emerald booted in mGBA, title screenshot
+  Pokemon DEMOTED 14,856 bytes nonblack, intro screenshot PROF. BIRCH
+  3,799 bytes nonblack, emulator alive, intro shot not equal to title
+  shot. Result pass for boot and intro route.
+- Repository live: https://github.com/MuseAiBot/MuseAi-GBA-Playtest
+  Pages https://museaibot.github.io/MuseAi-GBA-Playtest/ created,
+  topics set, vulnerability alerts read-back 204, develop branch,
+  release v0.1.0, issues 1 and 2 created last, wiki and discussions on.
+
 ## Unfinished
 
-- Live mGBA play of the patched output was not run in this pass. The
-  existing mGBA binary already on the VM needs Git-FED go-ahead before
-  Muse runs it, because a security check flagged the tool listing that
-  surfaced it.
 - Neighbor house route steps are a starter boot and intro sequence.
   The walk into the neighbor house still needs calibration against the
   exact patched output, with a screenshot inside the house and a
-  restart check against the title screenshot.
-- GitHub repository creation and Workflow 1 completion are reported
-  separately with the repository link, or the exact blocker if creation
-  is refused.
+  restart check against the title screenshot. Boot and intro passing
+  does not prove the neighbor house restart is fixed.
+- Code scanning state and sponsor button rendering were not read back
+  in this pass, so they are not claimed done.
