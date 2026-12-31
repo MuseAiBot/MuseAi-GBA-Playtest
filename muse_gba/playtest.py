@@ -45,7 +45,7 @@ def png_nonblack(path):
 class Playtest:
     def __init__(self, emulator, out_dir):
         self.emulator = emulator
-        self.out = pathlib.Path(out_dir)
+        self.out = pathlib.Path(out_dir).resolve()
         self.out.mkdir(parents=True, exist_ok=True)
         self.screens = self.out / "screens"
         self.screens.mkdir(exist_ok=True)
@@ -78,9 +78,11 @@ class Playtest:
         env.setdefault("SDL_RENDER_DRIVER", "software")
         env.setdefault("SDL_AUDIODRIVER", "dummy")
         env.setdefault("LIBGL_ALWAYS_SOFTWARE", "1")
+        home_t = self.out / "home"; home_t.mkdir(exist_ok=True)
+        env["HOME"] = str(home_t)
         log_file = open(self.out / "emulator.log", "wb")
         self.proc = subprocess.Popen(
-            [exe, "--scale", "3", "-C", f"screenshotPath={self.screens}",
+            [exe, "--scale", "3", "-C", f"screenshotPath={self.screens}/",
              "-C", "logToStdout=1", str(rom_path)],
             env=env, stdout=log_file, stderr=subprocess.STDOUT, cwd=str(self.screens))
         self.note(f"emulator started pid={self.proc.pid} exe={exe}")
