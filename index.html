@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MuseAi GBA Playtest</title>
+<style>
+body{margin:0;background:#05070f;color:#e8f6ff;font-family:ui-monospace,Menlo,monospace}
+main{max-width:900px;margin:0 auto;padding:48px 20px}
+h1{font-size:clamp(44px,10vw,96px);line-height:.9;margin:0;color:#37f2a2}
+.rule{border:2px solid #37f2a2;padding:18px;margin:28px 0;background:#0a1220}
+code{color:#ffd166;word-break:break-all}
+a{color:#37f2a2}
+</style>
+</head>
+<body>
+<main>
+<h1>GBA<br>PLAYTEST</h1>
+<p>Internal Python harness so Muse plays the patched game itself, from the exact game file supplied, before delivering a patch.</p>
+<div class="rule"><strong>Rule 1:</strong> edit the exact game file Git-FED gave you, or edit nothing.</div>
+<p>Exact-file SHA1 gate. BPS and IPS patching with checksum verification. mGBA headless play, scripted keys, framebuffer screenshots, restart detection, proof report.</p>
+<p>No ROMs included, hosted, or committed. Patch only. Proof always.</p>
+<p><code>python3 -m muse_gba.playtest --rom GAME.gba --expect-sha1 SHA1 --patch PATCH.bps --steps steps.json --out proof/run</code></p>
+</main>
+</body>
+</html>
