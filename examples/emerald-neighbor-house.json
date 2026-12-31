@@ -1,0 +1,1 @@
+[{"action":"wait","seconds":8},{"action":"shot","name":"01-boot"},{"action":"key","after":2,"key":"Return","repeat":2},{"action":"shot","name":"02-title"},{"action":"key","after":2.5,"key":"x","repeat":10},{"action":"shot","name":"03-intro"},{"action":"expect_alive"},{"action":"expect_not_same_as","name":"03-intro","other":"02-title"}]
