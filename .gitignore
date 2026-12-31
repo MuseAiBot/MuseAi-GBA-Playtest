@@ -1,0 +1,9 @@
+*.gba
+*.gb
+*.gbc
+*.sav
+*.ss0
+*.ss1
+__pycache__/
+proof/
+*.pyc
